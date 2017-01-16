@@ -1,18 +1,38 @@
 # bruteforge
-the selective data combinator.  
-## how does it works
+A selective data combinator.  
+
+## How does it works
 - Parses a custom configuration file
 - Uses parsed data combining all possibilities, just like a bruteforce algorithm does
 - Write to STDOUT, according to output mode
 
-### config file
+## Help screen
+```
+  bruteforge, a selective data combinator.
+  -----------
+  
+  -c  pass a valid config file
+  -l  set word lenght (default = max possible)
+  -x  use HEX mode    (default = CHAR)
+
+  Output:
+  -b  binary output
+  -w  print out wordlist
+  -q  quiet run
+```
+
+### Config file
 It's a simple text file, containing single charsets that will be used, one per line.  
 Order fixes sorting, other than select composing data single values.  
 You can use one file for single task to store composing data, then use to generate plaintext wordlist or hexadecimal binary as well as (hashes) wordlist, or raw binary data (check test folder for examples).  
-File _character encoding_ is relevant, since bruteforge works on single byte value, it can support 256 characters, defaulting to codepage ISO-8859-1.
+File _character encoding_ is relevant, since bruteforge works on single byte value, it can support 256 characters, defaulting to codepage ISO-8859-1.  
+Use **-c config_file** to read your data from config_file.
 
-### characters or hex values
-use **-x** to parse and use data as hexadecimal values
+### Characters or hex values
+Use **-x** to parse and use data as hexadecimal values.
+
+### Word length
+Use **-l** to lock word length.  
 
 ### Output mode
 Output modes are mutually exclusive, you can select just one:
@@ -20,20 +40,24 @@ Output modes are mutually exclusive, you can select just one:
 - write binary data with **-b**
 - test your configuration, run in quiet mode with **-q**
 
-## examples
-* use extended ascii codes  
+## Examples
+* parse config, using extended ascii codes  
 `$ ./bf -c test/test_4.ISO-8859-1`
-* use hexadigits  
-`$ ./bf -c test/test_3 -x`
-* go on, test or write wordlist to STDOUT  
+* parse config, using hexadecimal values  
+`$ ./bf -c test/test_3 -x`  
+
+* go on, write wordlist to STDOUT, or test hex mode, with quiet output  
 `$ ./bf -c test/test_4.ISO-8859-1 -w`  
-`$ ./bf -c test/test_3 -x -q`
-* lock on 3 characters length, write wordlist, save to file  
-`$ ./bf -c test/test_3 -x -l 3 -w > file`
-* lock on 2 characters length, write wordlist, save to file
+`$ ./bf -c test/test_3 -x -q`  
+
+* hex mode, lock on 3 characters length, write wordlist, save to file  
+`$ ./bf -c test/test_3 -x -l 3 -w > file`  
+* hex mode, lock on 2 characters length, write raw data, save to file, verify
 ```
- $ ./bf -c test/test_3 -x -l 2 -b > file.bin  
- $ hexdump -C file.bin  
-  00000000  01 0a 01 ab 01 dd 02 0a  02 ab 02 dd 03 0a 03 ab  |................|  
-  00000010  03 dd                                             |..|  
+$ ./bf -c test/test_3 -x -l 2 -b > file.bin  
+$ hexdump -C file.bin  
+00000000  01 0a 01 ab 01 dd 02 0a  02 ab 02 dd 03 0a 03 ab  |................|  
+00000010  03 dd                                             |..|  
 ```
+* hex mode, lock on 20 characters length, write raw data, pipe in your program  
+`$ ./bf -c test/test_3 -x -l 20 -b | ./test/read_stdin_demo -l 20`
