@@ -21,26 +21,33 @@ A selective data combinator.
   -q  quiet run
 ```
 
-### Config file
+## Config file
 It's a simple text file, containing single charsets that will be used, one per line.  
 Order fixes sorting, other than select composing data single values.  
 You can use one file for single task to store composing data, then use to generate plaintext wordlist or hexadecimal binary as well as (hashes) wordlist, or raw binary data (check test folder for examples).  
-File _character encoding_ is relevant, since bruteforge works on single byte value, it can support 256 characters, defaulting to codepage ISO-8859-1.  
-Use **-c config_file** to read your data from config_file.
+Use **-c config_file** to read your data from file.
 
-### Characters or hex values
+### Locale and Codepage
+The _character encoding_ is relevant: since bruteforge works on single byte value, it can support 256 characters, defaulting to codepage ISO-8859-1.  
+When using Extended ASCII Codes, just make sure you have set locale, codepage and font for ISO-8859-1, else will get confused about generated output in your terminal, also check config_file character encoding after saved.
+```
+$ file test/test_4.ISO-8859-1
+test/test_4.ISO-8859-1: ISO-8859 text
+```
+
+## Characters or hex values
 Use **-x** to parse and use data as hexadecimal values.
 
-### Word length
+## Word length
 Use **-l** to lock word length.  
 
-### Output mode
+## Output mode
 Output modes are mutually exclusive, you can select just one from:
 - write wordlist with **-w**
 - write binary data with **-b**
 - test your configuration running in quiet mode with **-q**, you can dump at any time by sending USR1 signal
 
-## Examples
+# Examples
 * parse config, using extended ascii codes  
 `$ ./bf -c test/test_4.ISO-8859-1`
 * parse config, using hexadecimal values  
