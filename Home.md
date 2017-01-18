@@ -35,10 +35,10 @@ Use **-x** to parse and use data as hexadecimal values.
 Use **-l** to lock word length.  
 
 ### Output mode
-Output modes are mutually exclusive, you can select just one:
+Output modes are mutually exclusive, you can select just one from:
 - write wordlist with **-w**
 - write binary data with **-b**
-- test your configuration, run in quiet mode with **-q**
+- test your configuration running in quiet mode with **-q**, you can dump at any time by sending USR1 signal
 
 ## Examples
 * parse config, using extended ascii codes  
@@ -46,7 +46,7 @@ Output modes are mutually exclusive, you can select just one:
 * parse config, using hexadecimal values  
 `$ ./bf -c test/test_3 -x`  
 
-* go on, write wordlist to STDOUT, or test hex mode, with quiet output  
+* write wordlist to STDOUT, or test hex mode with quiet output  
 `$ ./bf -c test/test_4.ISO-8859-1 -w`  
 `$ ./bf -c test/test_3 -x -q`  
 
