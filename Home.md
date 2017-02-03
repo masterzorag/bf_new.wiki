@@ -13,8 +13,9 @@ A selective data combinator.
   
   -c  pass a valid config file
   -l  set word lenght (default = max possible)
+  -n  generate just n words
   -x  use HEX mode    (default = CHAR)
-
+  
   Output:
   -b  binary output
   -w  print out wordlist
@@ -41,6 +42,9 @@ Use **-x** to parse and use data as hexadecimal values.
 ## Word length
 Use **-l** to lock word length.  
 
+## Request number of combinations
+Use **-n** to ask for just a fixed number of words.  
+
 ## Output mode
 Output modes are mutually exclusive, you can select just one from:
 - write wordlist with **-w**
@@ -56,6 +60,9 @@ Output modes are mutually exclusive, you can select just one from:
 * write wordlist to STDOUT, or test hex mode with quiet output  
 `$ ./bf -c test/test_4.ISO-8859-1 -w`  
 `$ ./bf -c test/test_3 -x -q`  
+
+* just ask 100 samples, as a wordlist  
+`$ ./bf -c test/test_1 -n 100 -w`
 
 * hex mode, lock on 3 characters length, write wordlist, save to file  
 `$ ./bf -c test/test_3 -x -l 3 -w > file`  
