@@ -57,7 +57,7 @@ Output modes are mutually exclusive, you can select just one from:
 - Test your configuration running in quiet mode with **-q**, you can dump at any time by sending USR1 signal
 
 # Examples
-* parse config, using extended ascii codes  
+* parse config, using extended ASCII codes  
 `$ ./bf -c test/test_4.ISO-8859-1`
 * parse config, using hexadecimal values  
 `$ ./bf -c test/test_3.HEX -x`  
@@ -79,4 +79,4 @@ Output modes are mutually exclusive, you can select just one from:
 `00000010  03 dd                                             |..|`  
 
 * hex mode, lock on 20 characters length, write raw data, pipe in your program  
-`$ ./bf -c test/test_3 -x -l 20 -b | ./test/read_stdin_demo -l 20`
+`$ ./bf -c test/test_3.HEX -x -l 20 -b | ./test/read_stdin_demo -l 20`
