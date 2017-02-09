@@ -2,6 +2,7 @@
 A selective data combinator.  
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](http://www.gnu.org/licenses/gpl-3.0)
+[![master](https://img.shields.io/badge/current-v0.2.6-aa11ff.svg)](https://github.com/masterzorag/bf_new/releases)  
 
 ## How does it works
 - Parses a custom configuration file
