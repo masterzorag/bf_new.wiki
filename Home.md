@@ -2,7 +2,7 @@
 A selective data combinator.  
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](http://www.gnu.org/licenses/gpl-3.0)
-[![master](https://img.shields.io/badge/current-v0.2.7-aa11ff.svg)](https://github.com/masterzorag/bf_new/releases)  
+[![master](https://img.shields.io/badge/current-v0.2.8-aa11ff.svg)](https://github.com/masterzorag/bf_new/releases)  
 
 ## How does it works
 - Parses a custom configuration file
@@ -26,18 +26,20 @@ A selective data combinator.
 ```
 
 ## Config file
-It's a simple text file, containing single charsets that will be used, one per line.  
-Order fixes sorting and sets single composing data values.  
-You can use one file for single task to store composing data, then use to generate plaintext wordlist or hexadecimal binary as well as (hashes) wordlist, or raw binary data (check test folder for examples).  
+It's a simple text file, containing single charsets that will be used, one per line: each indexed charset will be used for the related indexed chars in forged word.  
+This way, order locks sorting and sets single (composing) data values.  
+You can use one file to store composing data for different tasks, then use to generate plaintext wordlist or hexadecimal binary as well as (hashes) wordlist, or raw binary data, as well as reproduce targeted test (check test folder for examples).  
 Use **-c config_file** to read your data from file.
 
 ### Locale and Codepage
 The _character encoding_ is relevant: since bruteforge works on single byte value, it can support 256 characters, defaulting to codepage ISO-8859-1.  
 When using Extended ASCII Codes, just make sure you have set locale, codepage and font for ISO-8859-1, else will get confused about generated output in your terminal:  
-`$ unset LANG LC_ALL; LC_CTYPE=en_US.iso88591 export LC_CTYPE`  
-`$ locale`  
-Also check config_file character encoding after saved.
+```sh
+$ unset LANG LC_ALL; LC_CTYPE=en_US.iso88591 export LC_CTYPE  
+$ locale  
 ```
+Also check config_file character encoding after saved.
+```sh
 $ file test/test_4.ISO-8859-1
 test/test_4.ISO-8859-1: ISO-8859 text
 ```
@@ -73,11 +75,11 @@ Output modes are mutually exclusive, you can select just one from:
 * hex mode, lock on 3 characters length, write wordlist, save to file  
 `$ ./bf -c test/test_3.HEX -x -l 3 -w > file`  
 * hex mode, lock on 2 characters length, write raw data, save to file, verify
-
-`$ ./bf -c test/test_3.HEX -x -l 2 -b > file.bin`  
-`$ hexdump -C file.bin`  
-`00000000  01 0a 01 ab 01 dd 02 0a  02 ab 02 dd 03 0a 03 ab  |................|`  
-`00000010  03 dd                                             |..|`  
-
+```sh
+$ ./bf -c test/test_3.HEX -x -l 2 -b > file.bin  
+$ hexdump -C file.bin  
+00000000  01 0a 01 ab 01 dd 02 0a  02 ab 02 dd 03 0a 03 ab  |................|  
+00000010  03 dd                                             |..|  
+```
 * hex mode, lock on 20 characters length, write raw data, pipe in your program  
 `$ ./bf -c test/test_3.HEX -x -l 20 -b | ./test/read_stdin_demo -l 20`
