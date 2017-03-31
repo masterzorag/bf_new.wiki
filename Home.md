@@ -33,12 +33,12 @@ Use **-c config_file** to read your data from file.
 
 ### Locale and Codepage
 The _character encoding_ is relevant: since bruteforge works on single byte value, it can support 256 characters, defaulting to codepage ISO-8859-1.  
-When using Extended ASCII Codes, just make sure you have set locale, codepage and font for ISO-8859-1, else will get confused about generated output in your terminal:  
+When using Extended ASCII Codes just make sure you have set **_locale, codepage and font_** able to support ISO-8859-1, or you will get confused about generated terminal's output:  
 ```sh
 $ unset LANG LC_ALL; LC_CTYPE=en_US.iso88591 export LC_CTYPE  
 $ locale  
 ```
-Also check config_file character encoding after saved.
+After saving your config_file, checks character encoding:
 ```sh
 $ file test/test_4.ISO-8859-1
 test/test_4.ISO-8859-1: ISO-8859 text
